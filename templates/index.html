@@ -3,13 +3,24 @@
 <head>
     <title>Login Form - Flask Routing</title>
     <script type="text/javascript" src="{{ url_for('static', filename='hello.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <form action="{{ url_for('login') }}" method="post">
-        <p>Enter Name:</p>
-        <p><input type="text" name="nm" required /></p>
-        <p><input type="submit" value="submit" /></p>
-    </form>
-    <input type="button" onclick="sayHello()" value="Say Hello" />
+    <div class="card">
+        <span class="badge">Flask Routing</span>
+        <h2>Login Form</h2>
+        <p class="subtitle">Masukkan nama Anda untuk melanjutkan ke halaman selamat datang.</p>
+
+        <form action="{{ url_for('login') }}" method="post">
+            <div class="form-group">
+                <label for="nm">Enter Name:</label>
+                <input type="text" id="nm" name="nm" placeholder="Ketik nama kamu..." required />
+            </div>
+            <div class="btn-group">
+                <input type="submit" value="Submit" class="btn btn-primary" />
+                <input type="button" onclick="sayHello()" value="Say Hello" class="btn btn-secondary" />
+            </div>
+        </form>
+    </div>
 </body>
 </html>
